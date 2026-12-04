@@ -9,8 +9,7 @@ const WorkShowcase = () => {
       <div className="hm-container">
         <FadeUp className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="hm-eyebrow text-[#F4007E]">
-              <span className="h-px w-7 bg-[#F4007E]/60" />
+            <p className="text-[#F4007E]">
               Selected Work
             </p>
             <h2 className="hm-display mt-5 max-w-4xl text-[clamp(2.6rem,6vw,5.6rem)]">

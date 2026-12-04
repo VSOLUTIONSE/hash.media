@@ -136,11 +136,6 @@
     @apply inline-flex w-fit max-w-full items-center gap-3 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.18em] sm:text-[11px];
   }
 
-  .section-kicker::before {
-    content: "";
-    @apply block h-px w-6 shrink-0 bg-current opacity-60;
-  }
-
   .btn-pill {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-bold text-background transition-all duration-300;
     box-shadow: 0 0 0 0 hsl(var(--magenta) / 0);
@@ -416,16 +411,6 @@
     font-weight: 400;
     line-height: 0.9;
     letter-spacing: 0.005em;
-    text-transform: uppercase;
-  }
-
-  .hm-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
 

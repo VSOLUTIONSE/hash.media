@@ -11,8 +11,7 @@ const CtaBand = () => {
 
       <div className="hm-container relative z-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
         <FadeUp>
-          <p className="hm-eyebrow text-white/85">
-            <span className="h-px w-7 bg-white/60" />
+          <p className="text-white/85">
             Ready to grow
           </p>
           <h2 className="hm-display mt-5 text-[clamp(2.6rem,5.4vw,5rem)]">
@@ -40,7 +39,7 @@ const CtaBand = () => {
 
         <FadeUp>
           <div className="rounded-[1.6rem] bg-white p-6 text-[#0B1E4D] shadow-[0_40px_80px_-30px_rgba(10,14,40,0.7)] md:p-7">
-            <p className="hm-eyebrow text-[#F4007E]">Free strategy call</p>
+            <p className="text-[#F4007E]">Free strategy call</p>
             <h3 className="mt-2 text-2xl font-semibold tracking-tight">Tell us your goal</h3>
             <p className="mt-1 text-sm text-[#5B6478]">We reply within one business day. No obligation.</p>
             <QuoteForm className="mt-5" />

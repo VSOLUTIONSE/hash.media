@@ -8,8 +8,7 @@ const AboutBand = () => {
       <div className="hm-container">
         <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <FadeUp>
-            <p className="hm-eyebrow text-[#F4007E]">
-              <span className="h-px w-7 bg-[#F4007E]/60" />
+            <p className="text-[#F4007E]">
               About us
             </p>
             <h2 className="hm-display mt-5 text-[clamp(2.3rem,4.4vw,4rem)] text-[#0B1E4D]">

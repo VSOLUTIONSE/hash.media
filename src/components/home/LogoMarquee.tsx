@@ -5,10 +5,8 @@ const LogoMarquee = () => {
 
   return (
     <section aria-label="Brands we work with" className="relative overflow-hidden border-y border-[#E6EAF3] bg-white py-8">
-      <p className="hm-eyebrow mx-auto mb-6 flex w-fit items-center gap-3 text-[#5B6478]">
-        <span className="h-px w-6 bg-[#C7CEDA]" />
+      <p className="mx-auto mb-6 flex w-fit items-center gap-3 text-[#5B6478]">
         Trusted by 100+ Australian businesses
-        <span className="h-px w-6 bg-[#C7CEDA]" />
       </p>
 
       <div className="relative">

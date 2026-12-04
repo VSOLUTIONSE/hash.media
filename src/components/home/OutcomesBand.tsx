@@ -10,8 +10,7 @@ const OutcomesBand = () => {
       <div className="hm-container relative z-10">
         <FadeUp className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="hm-eyebrow text-[#FF6A00]">
-              <span className="h-px w-7 bg-[#FF6A00]/60" />
+            <p className="text-[#FF6A00]">
               Real Campaigns
             </p>
             <h2 className="hm-display mt-5 max-w-3xl text-[clamp(2.4rem,5.4vw,4.8rem)]">

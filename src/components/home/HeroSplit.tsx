@@ -47,8 +47,7 @@ const HeroSplit = () => {
 
       <div className="hm-container relative z-10 flex min-h-[92vh] flex-col justify-center pb-16 pt-28 lg:pb-20 lg:pt-32">
         <motion.div variants={container} initial="hidden" animate="visible" className="max-w-5xl">
-          <motion.p variants={item} className="hm-eyebrow text-white/85">
-            <span className="inline-block h-px w-7 bg-white/60" />
+          <motion.p variants={item} className="text-white/85">
             Targeted Outreach · Lead Generation · Digital Marketing
           </motion.p>
 

@@ -60,8 +60,7 @@ const VideoRail = () => {
       <div className="hm-container relative z-10">
         <FadeUp className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="hm-eyebrow text-[#00B4FF]">
-              <span className="h-px w-7 bg-[#00B4FF]/60" />
+            <p className="text-[#00B4FF]">
               Client Video Testimonials
             </p>
             <h2 className="hm-display mt-5 text-[clamp(2.6rem,5.6vw,5rem)]">

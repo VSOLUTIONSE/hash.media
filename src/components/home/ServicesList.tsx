@@ -8,8 +8,7 @@ const ServicesList = () => {
       <div className="hm-container">
         <FadeUp className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
-            <p className="hm-eyebrow text-[#F4007E]">
-              <span className="h-px w-7 bg-[#F4007E]/60" />
+            <p className="text-[#F4007E]">
               What we do
             </p>
             <h2 className="hm-display mt-5 text-[clamp(2.6rem,5.6vw,5.2rem)] text-[#0B1E4D]">

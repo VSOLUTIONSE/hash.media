@@ -25,8 +25,7 @@ const ReviewsSection = () => {
       <div className="hm-container">
         <FadeUp className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="hm-eyebrow text-[#F4007E]">
-              <span className="h-px w-7 bg-[#F4007E]/60" />
+            <p className="text-[#F4007E]">
               Spreading The Love
             </p>
             <h2 className="hm-display mt-5 max-w-3xl text-[clamp(2.6rem,5.6vw,5.2rem)] text-[#0B1E4D]">
@@ -57,7 +56,7 @@ const ReviewsSection = () => {
           </a>
         </FadeUp>
 
-        <div className="relative mt-12 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+        <div className="relative mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
           <div
             className="flex w-max hover:[animation-play-state:paused]"
             style={{ animation: "review-scroll 70s linear infinite" }}

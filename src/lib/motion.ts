@@ -41,43 +41,38 @@ const willChange = (els: gsap.TweenTarget) => ({
 function splitLines(el: HTMLElement) {
   if (el.dataset.split === "done") return el.querySelectorAll<HTMLElement>(".m-line-inner");
   el.dataset.original = el.innerHTML;
-  const words: HTMLElement[] = [];
-  const walk = (node: Node, parentClass?: string) => {
+
+  /* Measure word positions on the untouched DOM so explicit <br> breaks and
+     text-wrap: balance are respected, then rebuild the heading as masked lines. */
+  type Word = { text: string; className: string; top: number };
+  const words: Word[] = [];
+  const collect = (node: Node, inherited: string) => {
     Array.from(node.childNodes).forEach((child) => {
       if (child.nodeType === 3) {
-        const parts = (child.textContent || "").split(/(\s+)/);
-        const frag = document.createDocumentFragment();
-        parts.forEach((p) => {
-          if (!p) return;
-          if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(" "));
-          else {
-            const s = document.createElement("span");
-            s.className = `m-word ${parentClass ?? ""}`;
-            s.textContent = p;
-            words.push(s);
-            frag.appendChild(s);
-          }
-        });
-        child.replaceWith(frag);
-      } else if (child.nodeType === 1 && (child as HTMLElement).tagName === "BR") {
-        const s = document.createElement("span");
-        s.className = "m-br";
-        words.push(s);
-        child.replaceWith(s);
+        const text = child.textContent || "";
+        const re = /\S+/g;
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(text))) {
+          const range = document.createRange();
+          range.setStart(child, match.index);
+          range.setEnd(child, match.index + match[0].length);
+          const rects = Array.from(range.getClientRects());
+          const top = rects.length ? Math.min(...rects.map((r) => r.top)) : 0;
+          words.push({ text: match[0], className: inherited.trim(), top });
+        }
       } else if (child.nodeType === 1) {
         const c = child as HTMLElement;
-        walk(c, c.className);
-        c.replaceWith(...Array.from(c.childNodes));
+        if (c.tagName === "BR") return;
+        collect(c, [inherited, c.className].filter(Boolean).join(" "));
       }
     });
   };
-  walk(el);
-  const lines: HTMLElement[][] = [];
-  let top: number | null = null;
+  collect(el, "");
+
+  const lines: Word[][] = [];
+  let lastTop: number | null = null;
   words.forEach((w) => {
-    if (w.classList.contains("m-br")) { top = null; lines.push([]); return; }
-    const t = w.offsetTop;
-    if (top === null || Math.abs(t - top) > 4 || !lines.length) { lines.push([]); top = t; }
+    if (lastTop === null || Math.abs(w.top - lastTop) > 4) { lines.push([]); lastTop = w.top; }
     lines[lines.length - 1].push(w);
   });
   el.innerHTML = "";
@@ -86,7 +81,13 @@ function splitLines(el: HTMLElement) {
     mask.className = "m-line";
     const inner = document.createElement("span");
     inner.className = "m-line-inner";
-    l.forEach((w, i) => { inner.appendChild(w); if (i < l.length - 1) inner.appendChild(document.createTextNode(" ")); });
+    l.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = w.className ? `m-word ${w.className}` : "m-word";
+      s.textContent = w.text;
+      inner.appendChild(s);
+      if (i < l.length - 1) inner.appendChild(document.createTextNode(" "));
+    });
     mask.appendChild(inner);
     el.appendChild(mask);
   });
