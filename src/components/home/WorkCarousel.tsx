@@ -3,22 +3,15 @@ import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import type { Tables } from "@/integrations/supabase/types";
+import type { Client } from "@/data/clients";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const splitDescription = (description: string | null) => {
-  const text = description?.replace(/<[^>]*>/g, "").trim() || "";
-  const [summary, rest] = text.split(/\s*Services:\s*/i);
-  const items = rest ? rest.replace(/\.$/, "").split(/\s*(?:,|\band\b)\s*/).filter(Boolean) : [];
-  return { summary, items };
-};
 
 /**
  * Split layout: one text column (single left edge) beside an image carousel.
  * On phones the image sits on top and the text below, both on the same container edge.
  */
-const WorkCarousel = ({ projects }: { projects: Tables<"portfolio">[] }) => {
+const WorkCarousel = ({ clients }: { clients: Client[] }) => {
   const reduce = useReducedMotion();
   const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "start" });
   const [selected, setSelected] = useState(0);
@@ -38,9 +31,10 @@ const WorkCarousel = ({ projects }: { projects: Tables<"portfolio">[] }) => {
     return () => window.clearInterval(t);
   }, [embla, reduce, paused, selected]);
 
-  const current = projects[selected];
-  const { summary, items } = splitDescription(current?.description ?? null);
+  const current = clients[selected];
   const pad = (n: number) => String(n).padStart(2, "0");
+
+  if (!current) return null;
 
   return (
     <div className="container" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
@@ -49,15 +43,15 @@ const WorkCarousel = ({ projects }: { projects: Tables<"portfolio">[] }) => {
         <div className="md:order-2">
           <div className="overflow-hidden rounded-[1.75rem]" ref={emblaRef}>
             <div className="flex touch-pan-y">
-              {projects.map((p, i) => (
-                <div key={p.id} className="min-w-0 shrink-0 grow-0 basis-full">
-                  <Link to={`/portfolio/${p.slug}`} aria-label={`View ${p.title}`} className="group relative block aspect-[4/3] overflow-hidden bg-muted md:aspect-[5/4]">
-                    {p.preview_image_2 ? (
-                      <img src={p.preview_image_2} alt={`${p.title} project`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105" loading={i < 2 ? "eager" : "lazy"} />
-                    ) : <div className="spectrum-hero absolute inset-0" />}
+              {clients.map((c, i) => (
+                <div key={c.slug} className="min-w-0 shrink-0 grow-0 basis-full">
+                  <Link to={`/portfolio/${c.slug}`} aria-label={`View ${c.name}`} className="group relative block aspect-[4/3] overflow-hidden bg-muted md:aspect-[5/4]">
+                    <img src={c.image} alt={`${c.name} project`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105" loading={i < 2 ? "eager" : "lazy"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-                    {p.preview_image_1 && (
-                      <img src={p.preview_image_1} alt="" aria-hidden="true" className="absolute bottom-5 left-5 h-8 w-auto max-w-[150px] object-contain brightness-0 invert md:bottom-6 md:left-6 md:h-10" />
+                    {c.logo ? (
+                      <img src={c.logo} alt="" aria-hidden="true" className="absolute bottom-5 left-5 h-8 w-auto max-w-[150px] object-contain brightness-0 invert md:bottom-6 md:left-6 md:h-10" />
+                    ) : (
+                      <span className="absolute bottom-5 left-5 max-w-[220px] text-sm font-bold uppercase tracking-[0.16em] text-white md:bottom-6 md:left-6">{c.name}</span>
                     )}
                   </Link>
                 </div>
@@ -71,33 +65,31 @@ const WorkCarousel = ({ projects }: { projects: Tables<"portfolio">[] }) => {
           <div className="flex items-center gap-4 text-sm font-semibold tabular-nums text-muted-foreground">
             <span className="text-foreground">{pad(selected + 1)}</span>
             <span className="h-px w-10 bg-border" />
-            <span>{pad(projects.length)}</span>
+            <span>{pad(clients.length)}</span>
           </div>
 
           <div className="relative mt-6">
             <AnimatePresence mode="wait">
-              {current && (
-                <motion.div key={current.id} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -10 }} transition={{ duration: 0.45, ease }}>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{current.category}</p>
-                  <h3 className="mt-3 text-[clamp(2.25rem,4.2vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground">{current.title}</h3>
-                  {summary && <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">{summary}</p>}
-                  {items.length > 0 && (
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Services">
-                      {items.map((s) => <li key={s} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground">{s}</li>)}
-                    </ul>
-                  )}
-                  <Link to={`/portfolio/${current.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-foreground underline-offset-4 hover:text-primary hover:underline">
-                    View project <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </motion.div>
-              )}
+              <motion.div key={current.slug} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -10 }} transition={{ duration: 0.45, ease }}>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{current.services[0]}</p>
+                <h3 className="mt-3 text-[clamp(2.25rem,4.2vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground">{current.name}</h3>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">{current.industry}</p>
+                {current.services.length > 0 && (
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Services">
+                    {current.services.map((s) => <li key={s} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground">{s}</li>)}
+                  </ul>
+                )}
+                <Link to={`/portfolio/${current.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-foreground underline-offset-4 hover:text-primary hover:underline">
+                  View project <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
             </AnimatePresence>
           </div>
 
           <div className="mt-8 flex items-center justify-between gap-6 border-t border-border pt-6">
             <div className="flex gap-2" role="tablist" aria-label="Choose project">
-              {projects.map((p, i) => (
-                <button key={p.id} role="tab" aria-selected={i === selected} aria-label={p.title} onClick={() => embla?.scrollTo(i)} className="relative h-1.5 overflow-hidden rounded-full bg-border transition-all duration-500" style={{ width: i === selected ? 40 : 10 }}>
+              {clients.map((c, i) => (
+                <button key={c.slug} role="tab" aria-selected={i === selected} aria-label={c.name} onClick={() => embla?.scrollTo(i)} className="relative h-1.5 overflow-hidden rounded-full bg-border transition-all duration-500" style={{ width: i === selected ? 40 : 10 }}>
                   {i === selected && <motion.span key={`${selected}-${paused}`} className="absolute inset-y-0 left-0 bg-primary" initial={{ width: reduce || paused ? "100%" : "0%" }} animate={{ width: "100%" }} transition={{ duration: reduce || paused ? 0 : 6, ease: "linear" }} />}
                 </button>
               ))}

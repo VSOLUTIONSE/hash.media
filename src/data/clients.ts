@@ -8,6 +8,7 @@ export interface Client {
   industry: string;
   services: string[];
   logo: string; // empty string = typographic card
+  image: string; // real project screenshot
 }
 
 export const clients: Client[] = [
@@ -17,6 +18,7 @@ export const clients: Client[] = [
     industry: "Family Lawyers in Sydney",
     services: ["Search Engine Optimisation", "Website Design"],
     logo: `${UPLOADS}/output-onlinepngtools.png`,
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/3.png",
   },
   {
     name: "Ventis Ventilation",
@@ -24,6 +26,7 @@ export const clients: Client[] = [
     industry: "Residential Ventilation Company in Sydney",
     services: ["Digital Strategy", "Search Engine Optimisation"],
     logo: `${UPLOADS}/output-onlinepngtools-1.png`,
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/4-1.png",
   },
   {
     name: "Family Home Designers & Builders",
@@ -31,6 +34,7 @@ export const clients: Client[] = [
     industry: "Residential Designers & Builders",
     services: ["Digital Strategy", "Search Engine Optimisation"],
     logo: `${UPLOADS}/output-onlinepngtools-2.png`,
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/4.png",
   },
   {
     name: "FaceGraph",
@@ -38,6 +42,7 @@ export const clients: Client[] = [
     industry: "Next Generation of Attendance Tracking",
     services: ["Digital Strategy", "Website Design"],
     logo: "",
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/5.png",
   },
   {
     name: "The Franchise Accountant",
@@ -45,6 +50,7 @@ export const clients: Client[] = [
     industry: "Specialist Franchise Accountants",
     services: ["Digital Strategy", "Search Engine Optimisation", "Website Design"],
     logo: `${UPLOADS}/output-onlinepngtools-3.png`,
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/6.png",
   },
   {
     name: "Northbridge Golf Club",
@@ -52,6 +58,7 @@ export const clients: Client[] = [
     industry: "One of the best golf clubs in Sydney",
     services: ["Search Engine Optimisation", "Social Media", "Website Design"],
     logo: `${UPLOADS}/NBGC-White-3.svg`,
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/1.png",
   },
   {
     name: "Pest2Kill",
@@ -59,6 +66,7 @@ export const clients: Client[] = [
     industry: "Multi-Award Winning Pest Control Company",
     services: ["Digital Strategy", "Search Engine Optimisation"],
     logo: "",
+    image: "https://hashmedia.agency/wp-content/uploads/2023/10/P2K.png",
   },
   {
     name: "LivFit",
@@ -66,6 +74,7 @@ export const clients: Client[] = [
     industry: "Leading Nutritionist in India",
     services: ["Digital Strategy", "Search Engine Optimisation", "Website Design"],
     logo: `${UPLOADS}/livfit-logo-1-1.png`,
+    image: "https://hashmedia.agency/wp-content/uploads/2024/05/7.png",
   },
   {
     name: "Freshwater Financial Services",
@@ -73,6 +82,7 @@ export const clients: Client[] = [
     industry: "Mortgage Broker in Sydney",
     services: ["Search Engine Optimisation"],
     logo: `${UPLOADS}/freshwaterfs-logo_white.svg`,
+    image: "https://hashmedia.agency/wp-content/uploads/2024/05/9.png",
   },
 ];
 
