@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 
 type Video = (typeof videoTestimonials)[number];
 
-const formatDuration = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+const formatDuration = (seconds: number) => {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+};
 
 type VideoCardProps = {
   item: Video;
@@ -32,6 +34,7 @@ const VideoCard = ({
   register,
 }: VideoCardProps) => {
   const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
   const isPlaying = active === index;
   const isMutedPreview = isPlaying && !soundOn;
 
@@ -43,6 +46,8 @@ const VideoCard = ({
           src={`${item.src}#t=0.1`}
           preload="metadata"
           playsInline
+          muted={isMutedPreview}
+          onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)}
           onTimeUpdate={(event) => {
             const video = event.currentTarget;
             setProgress(video.duration ? (video.currentTime / video.duration) * 100 : 0);
@@ -77,7 +82,7 @@ const VideoCard = ({
         </button>
 
         <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-foreground/50 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-primary-foreground backdrop-blur-md">
-          {formatDuration(item.seconds)}
+          {formatDuration(duration)}
         </span>
 
         {isMutedPreview && (

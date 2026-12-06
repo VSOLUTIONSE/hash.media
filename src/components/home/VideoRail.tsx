@@ -3,10 +3,16 @@ import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import { videoTestimonials } from "@/data/brand";
 import { FadeUp } from "@/components/ui/scroll-animation";
 
+const formatDuration = (seconds: number) => {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+};
+
 const VideoRail = () => {
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const railRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState<number | null>(null);
+  const [durations, setDurations] = useState<Record<number, number>>({});
 
   const scrollRail = (direction: number) => {
     const rail = railRef.current;
@@ -19,7 +25,7 @@ const VideoRail = () => {
     const video = videoRefs.current[index];
     if (!video) return;
     video.muted = true;
-    video.play().catch(() => {});
+    void video.play().catch(() => {});
   };
 
   const stopPreview = (index: number) => {
@@ -50,7 +56,7 @@ const VideoRail = () => {
 
     video.muted = false;
     video.currentTime = 0;
-    video.play().catch(() => {});
+    void video.play().catch(() => {});
     setPlaying(index);
   };
 
@@ -106,12 +112,22 @@ const VideoRail = () => {
                     ref={(element) => {
                       videoRefs.current[index] = element;
                     }}
-                    src={testimonial.src}
+                    src={`${testimonial.src}#t=0.1`}
                     playsInline
-                    muted
-                    loop
-                    preload="none"
+                    muted={playing !== index}
+                    loop={playing !== index}
+                    preload="metadata"
                     controls={playing === index}
+                    onLoadedMetadata={(event) => {
+                      const duration = event.currentTarget.duration;
+                      setDurations((current) => ({
+                        ...current,
+                        [index]: Number.isFinite(duration) ? duration : 0,
+                      }));
+                    }}
+                    onEnded={() => {
+                      if (playing === index) setPlaying(null);
+                    }}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05081c]/90 via-[#05081c]/10 to-transparent" />
@@ -136,7 +152,7 @@ const VideoRail = () => {
                     <p className="text-xs uppercase tracking-[0.14em] text-white/60">{testimonial.company}</p>
                   </div>
                   <span className="absolute right-4 top-4 rounded-full bg-black/40 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white/80 backdrop-blur">
-                    0:{String(testimonial.seconds).padStart(2, "0")}
+                    {formatDuration(durations[index] ?? 0)}
                   </span>
                 </div>
               </article>

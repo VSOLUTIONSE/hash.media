@@ -88,8 +88,14 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="hm-footer-word hm-display select-none pt-10 text-[clamp(3.6rem,15vw,12.5rem)] leading-[0.82]" aria-hidden="true">
-          Hash Media
+        <div
+          className="hm-display select-none pt-10 text-[clamp(4.5rem,16vw,14rem)] leading-[0.8] tracking-[0.01em]"
+          aria-hidden="true"
+        >
+          <span className="hm-footer-word inline-flex items-end">
+            <span className="mr-[0.02em]">#</span>
+            <span>media</span>
+          </span>
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/50 md:flex-row">

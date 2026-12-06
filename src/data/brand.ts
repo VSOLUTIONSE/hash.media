@@ -37,13 +37,12 @@ export const outreachResults = [
   { id: "tiling", label: "Professional Pool Tiling Company", result: "28 Hot Leads Generated", timeframe: "3 Month Campaign" },
 ];
 
-// Client video testimonials published on https://hashmedia.agency (July 2025 uploads).
+// Client video testimonials (Vercel Blob).
 export const videoTestimonials = [
-  { id: "brett", name: "Brett Parker", company: "Northbridge Golf Club", seconds: 45, src: "https://hashmedia.agency/wp-content/uploads/2025/07/HM-Testimonial-Video-Brett.mp4" },
-  { id: "rafal", name: "Rafal Bonar", company: "Prime Kitchens & Bathrooms", seconds: 27, src: "https://hashmedia.agency/wp-content/uploads/2025/07/HM-Testimonial-Video-Rafal.mp4" },
-  { id: "jackson", name: "Jackson James", company: "Story Roar", seconds: 37, src: "https://hashmedia.agency/wp-content/uploads/2025/07/HM-Testimonial-Video-Jackson.mp4" },
-  { id: "diego", name: "Diego", company: "DX Gutter Guard", seconds: 25, src: "https://hashmedia.agency/wp-content/uploads/2025/07/HM-Testimonial-Video-Diego.mp4" },
-  { id: "rishi", name: "Rishi", company: "Invest Vise", seconds: 20, src: "https://hashmedia.agency/wp-content/uploads/2025/07/HM-Testimonial-Video-Rishi.mp4" },
+  { id: "testimonial-1", name: "Brett Parker", company: "Northbridge Golf Club", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/testimonial%201.mp4" },
+  { id: "testimonial-2", name: "Rafal Bonar", company: "Prime Kitchens & Bathrooms", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testimonial%202.mp4" },
+  { id: "testimonial-3", name: "Jackson James", company: "Story Roar", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testimonial%203.mp4" },
+  { id: "testimonial-4", name: "Diego", company: "DX Gutter Guard", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testimonial%204.mp4" },
 ];
 
 export const quoteGoals = [
