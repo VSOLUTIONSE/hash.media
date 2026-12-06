@@ -43,6 +43,7 @@ export const videoTestimonials = [
   { id: "testimonial-2", name: "Rafal Bonar", company: "Prime Kitchens & Bathrooms", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testimonial%202.mp4" },
   { id: "testimonial-3", name: "Jackson James", company: "Story Roar", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testimonial%203.mp4" },
   { id: "testimonial-4", name: "Diego", company: "DX Gutter Guard", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testimonial%204.mp4" },
+  { id: "testimonial-5", name: "Diego Monterazo", company: "DX Gutter Guard", src: "https://bvhrxctzw3eenxbl.public.blob.vercel-storage.com/Testonial%206.mp4" },
 ];
 
 export const quoteGoals = [

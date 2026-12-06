@@ -33,7 +33,7 @@ const HeroSplit = () => {
     hidden: { opacity: 0, y: reduce ? 0 : 26 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
   };
-  // wpmcp_7a3c9f8f3e5e433d66efa832d71c5dc5ee9f77558e42e775fef49dee330e9914
+
   return (
     <section
       id="top"

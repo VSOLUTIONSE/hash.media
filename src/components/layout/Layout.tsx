@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Header from "./Header";
 import Footer from "./Footer";
+import FaqSection from "./FaqSection";
 import { Agentation } from "agentation";
 
 interface LayoutProps {
@@ -50,6 +51,7 @@ const Layout = ({ children, hasHero = false }: LayoutProps) => {
       <PageLoader />
       <Header />
       <main ref={mainRef} className={`flex-1 ${hasHero ? "" : "pt-20 md:pt-24"}`}>{children}</main>
+      {pathname !== "/contact" && <FaqSection />}
       <Footer />
       {import.meta.env.DEV && <Agentation />}
     </div>

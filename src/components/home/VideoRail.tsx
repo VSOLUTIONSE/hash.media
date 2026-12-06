@@ -103,11 +103,11 @@ const VideoRail = () => {
             {videoTestimonials.map((testimonial, index) => (
               <article
                 key={testimonial.id}
-                className="group relative w-[78vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/12 bg-black/30 sm:w-[360px]"
+                className="group relative w-[84vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/12 bg-black/30 sm:w-[400px] lg:w-[440px]"
                 onMouseEnter={() => preview(index)}
                 onMouseLeave={() => stopPreview(index)}
               >
-                <div className="relative aspect-[9/12] overflow-hidden">
+                <div className="relative aspect-[480/848] overflow-hidden">
                   <video
                     ref={(element) => {
                       videoRefs.current[index] = element;
@@ -128,7 +128,7 @@ const VideoRail = () => {
                     onEnded={() => {
                       if (playing === index) setPlaying(null);
                     }}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-contain"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05081c]/90 via-[#05081c]/10 to-transparent" />
 
