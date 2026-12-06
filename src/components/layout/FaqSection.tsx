@@ -18,10 +18,7 @@ const FaqSection = () => {
 
       <div className="hm-container relative z-10 grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
         <FadeUp className="lg:sticky lg:top-28 lg:self-start">
-          <p className="section-kicker text-primary">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-            FAQ
-          </p>
+          <p className="section-kicker text-primary">FAQ</p>
           <h2 id="faq-heading" className="hm-display mt-6 text-[clamp(2.8rem,5vw,4.6rem)]">
             Questions,
             <br />
@@ -54,7 +51,7 @@ const FaqSection = () => {
                   className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-[linear-gradient(180deg,#FF6A00,#F4007E_45%,#7A3CFF)] transition-transform duration-500 ease-editorial group-data-[state=open]:scale-y-100"
                 />
 
-                <AccordionTrigger className="items-start gap-5 py-6 text-left hover:no-underline md:py-7 [&>svg]:hidden">
+                <AccordionTrigger className="items-start gap-5 py-6 pl-3 text-left hover:no-underline md:py-7 md:pl-4 [&>svg]:hidden">
                   <span className="hm-display mt-1 text-xs tracking-[0.08em] text-muted-foreground/70 transition-colors duration-300 group-hover:text-primary group-data-[state=open]:text-primary md:text-sm">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -70,7 +67,7 @@ const FaqSection = () => {
                   </span>
                 </AccordionTrigger>
 
-                <AccordionContent className="pb-7 text-sm leading-relaxed text-muted-foreground md:pl-10 md:pr-12 md:text-[15px]">
+                <AccordionContent className="pb-7 pl-3 text-sm leading-relaxed text-muted-foreground md:pl-12 md:pr-12 md:text-[15px]">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
